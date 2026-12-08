@@ -27,3 +27,19 @@ def division(data:CalculatorInput):
         return "Division Zero error"
     else:
       return {"result": data.num1 / data.num2}
+    
+@app.post("/mod")
+def modulus(data:CalculatorInput):
+    return {"result": data.num1 % data.num2}
+
+@app.post("/fdiv")
+def Floordivision(data:CalculatorInput):
+    return {"result": data.num1 // data.num2}
+
+@app.post("/pow")
+def Power(data:CalculatorInput):
+    return {"result": data.num1 ** data.num2}
+
+@app.post("/equal")
+def Equal(data:CalculatorInput):
+    return {"result": data.num1 == data.num2}

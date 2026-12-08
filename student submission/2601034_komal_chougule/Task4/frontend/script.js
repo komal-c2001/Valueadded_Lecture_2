@@ -12,7 +12,7 @@ async function add(){
         })
     });
     const data = await response.json();
-    document.getElementById("display").value = data.result;
+    document.getElementById("display").innerHTML = data.result;
     
 }
 async function sub(){
@@ -29,7 +29,7 @@ async function sub(){
         })
     });
     const data = await response.json();
-    document.getElementById("display").value = data.result;
+    document.getElementById("display").innerHTML = data.result;
     
 }
 async function mul(){
@@ -46,7 +46,7 @@ async function mul(){
         })
     });
     const data = await response.json();
-    document.getElementById("display").value = data.result;
+    document.getElementById("display").innerHTML = data.result;
     
 }
 async function div(){
@@ -63,6 +63,74 @@ async function div(){
         })
     });
     const data = await response.json();
-    document.getElementById("display").value = data.result;
+    document.getElementById("display").innerHTML = data.result;
+    
+}
+async function mod(){
+    num1 = Number(document.getElementById("num1").value);
+    num2 = Number(document.getElementById("num2").value);
+    const response = await fetch("http://127.0.0.1:8000/mod",{
+        method : "POST",
+        headers :{
+            "Content-type" : "application/json"
+        },
+        body : JSON.stringify({
+            num1 : num1,
+            num2 : num2
+        })
+    });
+    const data = await response.json();
+    document.getElementById("display").innerHTML = data.result;
+    
+}
+async function fdiv(){
+    num1 = Number(document.getElementById("num1").value);
+    num2 = Number(document.getElementById("num2").value);
+    const response = await fetch("http://127.0.0.1:8000/fdiv",{
+        method : "POST",
+        headers :{
+            "Content-type" : "application/json"
+        },
+        body : JSON.stringify({
+            num1 : num1,
+            num2 : num2
+        })
+    });
+    const data = await response.json();
+    document.getElementById("display").innerHTML = data.result;
+    
+}
+async function pow(){
+    num1 = Number(document.getElementById("num1").value);
+    num2 = Number(document.getElementById("num2").value);
+    const response = await fetch("http://127.0.0.1:8000/pow",{
+        method : "POST",
+        headers :{
+            "Content-type" : "application/json"
+        },
+        body : JSON.stringify({
+            num1 : num1,
+            num2 : num2
+        })
+    });
+    const data = await response.json();
+    document.getElementById("display").innerHTML = data.result;
+    
+}
+async function equal(){
+    num1 = Number(document.getElementById("num1").value);
+    num2 = Number(document.getElementById("num2").value);
+    const response = await fetch("http://127.0.0.1:8000/equal",{
+        method : "POST",
+        headers :{
+            "Content-type" : "application/json"
+        },
+        body : JSON.stringify({
+            num1 : num1,
+            num2 : num2
+        })
+    });
+    const data = await response.json();
+    document.getElementById("display").innerHTML = data.result;
     
 }
