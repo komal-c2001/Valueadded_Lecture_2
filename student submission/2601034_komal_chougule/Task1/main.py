@@ -2,6 +2,6 @@ from fastapi import FastAPI
 app = FastAPI()
 @app.get("/health")
 def health():
-    return {
-        "message": "Everything is fine"
-    }
+   return {
+       "message": "Everything is fine"
+   }
